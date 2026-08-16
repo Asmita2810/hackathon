@@ -1,0 +1,12 @@
+--- MomFlow AI Engine Demo ---
+1. Rescue Mode Response:
+  [HEADLINE]:  Rescue Mode Active: Day Recalculated
+  [MESSAGE]: You triggered Rescue Mode because: 'Baby woke up early from nap'. Your energy level is currently 2/5. MomFlow AI has protected 4 essential task(s) and deferred 3 non-critical task(s).
+  [GUILT_MITIGATION]: Remember: A successful day is not completing 20 items. It is taking care of baby, protecting core work, and resting when needed.
+  [NEXT_MICRO_STEP]: Step 1: Take 3 deep breaths. Step 2: Focus ONLY on the single next 15-minute chunk.
+
+2. Pediatric Weaning Guidance:
+  [FOOD]: Carrot
+  [STAGE]: Stage 1 Single-Ingredient Pure
+  [SAFETY_GUIDELINE]: Offer 1-2 teaspoons of smooth Carrot pure once daily. Maintain a 3-5 day observation period before introducing another new food to monitor for skin reactions or digestive sensitivity.
+  [DISCLAIMER]:  Pediatric Disclaimer: Always consult your pediatrician for individual infant allergy management.

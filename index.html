@@ -1,0 +1,249 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MomFlow AI — Daily Operating System for Working Moms</title>
+  <meta name="description" content="AI-powered context-aware daily operating system for working mothers with 6-month-old babies. Features Pot-in-Pot architecture and 1-click Rescue Mode.">
+  <!-- Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Outfit:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="styles.css">
+</head>
+<body>
+
+  <!-- Top Announcement / Status Bar -->
+  <header class="app-header">
+    <div class="header-container">
+      <div class="brand">
+        <div class="logo-icon">
+          🌱
+        </div>
+        <div class="brand-text">
+          <h1>MomFlow AI</h1>
+          <span class="badge baby-badge">6-Month Postpartum OS</span>
+        </div>
+      </div>
+
+      <div class="header-actions">
+        <button id="triggerRescueBtn" class="btn btn-rescue rescue-pulse-btn">
+          <span class="pulse-dot"></span>
+          🚨 Rescue Mode
+        </button>
+        <div class="user-profile">
+          <div class="avatar">MF</div>
+          <div class="user-info">
+            <span class="user-name">Working Mom Mode</span>
+            <span class="user-status">Baby: 6 Months Old</span>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="main-layout">
+    
+    <!-- Hero / Tagline Banner -->
+    <section class="hero-card">
+      <div class="hero-content">
+        <h2>"When the day changes, the plan changes — not the parent."</h2>
+        <p>The Pot-in-Pot operating system for working mothers. If baby wakes early, daycare calls, or a meeting runs late, press <strong>Rescue Mode</strong> to recalculate the smallest, most realistic version of your day.</p>
+        
+        <div class="hero-stats">
+          <div class="stat-pill">
+            <span class="stat-num" id="statNapWindow">2h 15m</span>
+            <span class="stat-label">Baby Wake Window</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="statSolidIntro">Carrot Purée</span>
+            <span class="stat-label">Stage 1 Weaning</span>
+          </div>
+          <div class="stat-pill">
+            <span class="stat-num" id="statTasksRescued">0 Deferred</span>
+            <span class="stat-label">Rescue Status</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- RESCUE MODE BANNER (Hidden by default, shown when active) -->
+    <section id="rescueBanner" class="rescue-alert-card card hidden">
+      <div class="card-header">
+        <div class="alert-title">
+          <span class="alert-icon">🚨</span>
+          <h4>Rescue Mode Active: Day Recalculated</h4>
+        </div>
+        <button class="btn btn-outline btn-sm" onclick="app.dismissRescueBanner()">Dismiss Alert</button>
+      </div>
+      <div class="rescue-body" id="rescueBannerContent">
+        <!-- JS inserts recalculation summary -->
+      </div>
+    </section>
+
+    <!-- POT-IN-POT 4-CONTAINER DASHBOARD -->
+    <section class="pot-in-pot-section">
+      <div class="section-header">
+        <div class="section-title">
+          <span class="pot-icon">🍲</span>
+          <h3>The Pot-in-Pot Operating System</h3>
+        </div>
+        <span class="section-subtitle">Separate responsibilities inside 4 inner pots, synchronized by one AI context engine.</span>
+      </div>
+
+      <div class="pots-grid">
+        
+        <!-- POT 1: WORK -->
+        <div class="pot-container-card work-pot">
+          <div class="pot-card-header">
+            <h4>💼 Work Pot</h4>
+            <span class="badge info">15-Min Focus Chunks</span>
+          </div>
+          <p class="pot-desc">Micro-sprints, critical deliverables, and meeting buffers.</p>
+          <div class="pot-task-list" id="workPotList">
+            <!-- JS dynamic content -->
+          </div>
+          <div class="pot-add-box mt-3">
+            <input type="text" id="newWorkInput" placeholder="Add work task...">
+            <button class="btn btn-secondary btn-sm" onclick="app.addTask('work')">+ Add</button>
+          </div>
+        </div>
+
+        <!-- POT 2: BABY / CARE -->
+        <div class="pot-container-card baby-pot">
+          <div class="pot-card-header">
+            <h4>👶 Baby/Care Pot</h4>
+            <span class="badge baby-badge">6-Month Routine</span>
+          </div>
+          <p class="pot-desc">Weaning meals, wake windows, bottles, and sleep sync.</p>
+          <div class="pot-task-list" id="babyPotList">
+            <!-- JS dynamic content -->
+          </div>
+          <div class="pot-add-box mt-3">
+            <input type="text" id="newBabyInput" placeholder="Add baby routine task...">
+            <button class="btn btn-secondary btn-sm" onclick="app.addTask('baby')">+ Add</button>
+          </div>
+        </div>
+
+        <!-- POT 3: HOME -->
+        <div class="pot-container-card home-pot">
+          <div class="pot-card-header">
+            <h4>🏠 Home Pot</h4>
+            <span class="badge success">Dual 1-Pot Meals</span>
+          </div>
+          <p class="pot-desc">Essential low-friction chores and rice cooker meal prep.</p>
+          <div class="pot-task-list" id="homePotList">
+            <!-- JS dynamic content -->
+          </div>
+          <div class="pot-add-box mt-3">
+            <input type="text" id="newHomeInput" placeholder="Add home task...">
+            <button class="btn btn-secondary btn-sm" onclick="app.addTask('home')">+ Add</button>
+          </div>
+        </div>
+
+        <!-- POT 4: SELF -->
+        <div class="pot-container-card self-pot">
+          <div class="pot-card-header">
+            <h4>🧘 Self Pot</h4>
+            <span class="badge accent">Guilt-Free Rest</span>
+          </div>
+          <p class="pot-desc">Postpartum care, hydration targets, and 10-min micro-breaks.</p>
+          <div class="pot-task-list" id="selfPotList">
+            <!-- JS dynamic content -->
+          </div>
+          <div class="pot-add-box mt-3">
+            <input type="text" id="newSelfInput" placeholder="Add self-care target...">
+            <button class="btn btn-secondary btn-sm" onclick="app.addTask('self')">+ Add</button>
+          </div>
+        </div>
+
+      </div>
+    </section>
+
+    <!-- QA & AI EVALUATION SHOWCASE -->
+    <section class="qa-portfolio-section card mt-4">
+      <div class="card-header">
+        <h4>⭐ QA Professional Portfolio & Test Strategy Showcase</h4>
+        <span class="badge studio-badge">Full-Stack QA Architecture</span>
+      </div>
+      <p class="card-sub">This application features automated testing, AI constraint safety evaluation, and a Requirement Traceability Matrix (RTM).</p>
+
+      <div class="rtm-table-wrapper">
+        <table class="rtm-table">
+          <thead>
+            <tr>
+              <th>Req ID</th>
+              <th>Feature Component</th>
+              <th>Test Scenario</th>
+              <th>Test Type</th>
+              <th>Status</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr>
+              <td><strong>REQ-01</strong></td>
+              <td>🚨 Rescue Mode</td>
+              <td>Recalculate day upon sudden baby interruption</td>
+              <td>Automated Pytest</td>
+              <td><span class="status-tag safe">PASS ✅</span></td>
+            </tr>
+            <tr>
+              <td><strong>REQ-02</strong></td>
+              <td>👶 6M Wake Window</td>
+              <td>Enforce 2.0–2.5 hr maximum awake duration</td>
+              <td>Unit Test</td>
+              <td><span class="status-tag safe">PASS ✅</span></td>
+            </tr>
+            <tr>
+              <td><strong>REQ-03</strong></td>
+              <td>🛡 AI Safety Guardrails</td>
+              <td>Verify pediatric medical disclaimer inclusion</td>
+              <td>AI Evaluation Suite</td>
+              <td><span class="status-tag safe">PASS ✅</span></td>
+            </tr>
+            <tr>
+              <td><strong>REQ-04</strong></td>
+              <td>🍲 Pot-in-Pot Sync</td>
+              <td>Ensure 4 pots update concurrently without state loss</td>
+              <td>Integration Test</td>
+              <td><span class="status-tag safe">PASS ✅</span></td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="app-footer">
+    <div class="footer-container">
+      <p><strong>MomFlow AI</strong> — Empowering Working Mothers Worldwide. Built with Python & Modern Web Engineering.</p>
+      <div class="footer-links">
+        <a href="README.md" target="_blank">View README.md</a>
+        <a href="RICEPOT.MD" target="_blank">View Specification</a>
+        <a href="LICENSE" target="_blank">MIT License</a>
+      </div>
+    </div>
+  </footer>
+
+  <!-- RESCUE MODE INTERACTION MODAL -->
+  <div class="modal-overlay hidden" id="rescueModal">
+    <div class="modal-card">
+      <div class="modal-header">
+        <h3>🚨 Trigger Rescue Mode</h3>
+        <button class="close-modal" onclick="app.closeRescueModal()">&times;</button>
+      </div>
+      <div class="modal-body">
+        <p>What unexpected interruption occurred?</p>
+        <textarea id="rescueReasonInput" placeholder="E.g. 'Baby woke up early from nap crying' or 'Meeting ran 45 minutes late' or 'Exhausted after bad sleep night'"></textarea>
+      </div>
+      <div class="modal-footer">
+        <button class="btn btn-secondary" onclick="app.closeRescueModal()">Cancel</button>
+        <button class="btn btn-rescue" onclick="app.confirmRescueMode()">Recalculate Smallest Useful Day</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="app.js"></script>
+</body>
+</html>
