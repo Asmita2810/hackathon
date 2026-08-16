@@ -130,8 +130,8 @@ python -m unittest tests/test_planner.py tests/test_ai_evaluation.py
 
 ## 🌐 Demo & Vercel Deployment Link
 
-* **Live Demo (Vercel)**: [https://momflow-ai.vercel.app](https://momflow-ai.vercel.app)
-* **Local Live Server**: `http://localhost:3000` or `http://localhost:8501`
+* **Live Demo (Vercel)**: [https://temporary-sonic-neon-oimrqr3.vercel.app](https://temporary-sonic-neon-oimrqr3.vercel.app)
+* **GitHub Repository**: [https://github.com/Asmita2810/hackathon](https://github.com/Asmita2810/hackathon)
 
 ### How to Deploy to Vercel in 1 Minute:
 1. Push this repository to GitHub.
